@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Herramienta de autodiagnóstico</title>
+
+<style>
+    *{
+        box-sizing:border-box;
+        margin:0;
+        padding:0;
+    }
+
+    body{
+        font-family: "Segoe UI", sans-serif;
+        background:#f5f7fa;
+        color:#002b42;
+        padding:40px;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+        background:#ffffff;
+        border-radius:24px;
+        padding:40px;
+        box-shadow:0 10px 35px rgba(0,0,0,0.08);
+        border-top:10px solid #f05424;
+    }
+
+    h1{
+        font-size:2rem;
+        color:#002b42;
+        margin-bottom:10px;
+    }
+
+    .intro{
+        color:#4d6475;
+        margin-bottom:40px;
+        line-height:1.6;
+    }
+
+    .question{
+        margin-bottom:45px;
+        padding:25px;
+        border-radius:18px;
+        background:#f9fbfd;
+        border:2px solid #e4edf3;
+    }
+
+    .question h3{
+        font-size:1.1rem;
+        margin-bottom:25px;
+        line-height:1.5;
+        color:#002b42;
+    }
+
+    .scale-header{
+        display:flex;
+        justify-content:space-between;
+        margin-bottom:12px;
+        font-size:0.9rem;
+        font-weight:600;
+    }
+
+    .left-label{
+        color:#f05424;
+    }
+
+    .right-label{
+        color:#00a984;
+    }
+
+    .likert-scale{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        margin-bottom:18px;
+    }
+
+    .likert-option{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        cursor:pointer;
+        flex:1;
+    }
+
+    .likert-option input{
+        display:none;
+    }
+
+    .dot{
+        width:22px;
+        height:22px;
+        border-radius:50%;
+        border:3px solid #2580cc;
+        background:white;
+        transition:all 0.25s ease;
+    }
+
+    .likert-option:hover .dot{
+        transform:scale(1.15);
+        border-color:#f05424;
+    }
+
+    .likert-option input:checked + .dot{
+        background:#f05424;
+        border-color:#f05424;
+        box-shadow:0 0 0 6px rgba(240,84,36,0.18);
+    }
+
+    .scale-numbers{
+        display:flex;
+        justify-content:space-between;
+        margin-top:5px;
+        font-size:0.9rem;
+        color:#002b42;
+        font-weight:700;
+    }
+
+    .feedback{
+        margin-top:18px;
+        padding:18px;
+        border-radius:14px;
+        display:none;
+        font-size:0.96rem;
+        line-height:1.6;
+    }
+
+    .low{
+        background:#fff1ec;
+        border-left:6px solid #f05424;
+        color:#7a3d2b;
+    }
+
+    .mid{
+        background:#eef6ff;
+        border-left:6px solid #2580cc;
+        color:#234f72;
+    }
+
+    .high{
+        background:#edfdf8;
+        border-left:6px solid #00a984;
+        color:#005d4a;
+    }
+
+    @media(max-width:768px){
+
+        body{
+            padding:20px;
+        }
+
+        .container{
+            padding:25px;
+        }
+
+        .dot{
+            width:18px;
+            height:18px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Herramienta de autodiagnóstico: Clima afectivo-cognitivo de tu aula</h1>
+
+    <p class="intro">
+        Reflexiona sobre cómo las emociones, la seguridad psicológica y el ambiente afectivo influyen en el aprendizaje de tus estudiantes.
+    </p>
+
+    <!-- PREGUNTA 1 -->
+    <div class="question">
+
+        <h3>1. ¿Con qué frecuencia los estudiantes hacen preguntas sin miedo a parecer "tontos"?</h3>
+
+        <div class="scale-header">
+            <span class="left-label">Nunca</span>
+            <span class="right-label">Siempre</span>
+        </div>
+
+        <div class="likert-scale">
+            <!-- 10 puntos -->
+            <script>
+            </script>
+
+            <label class="likert-option">
+                <input type="radio" name="q1" value="1" onchange="showFeedback('q1',1)">
+                <span class="dot"></span>
+            </label>
+
+            <label class="likert-option"><input type="radio" name="q1" value="2" onchange="showFeedback('q1',2)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="3" onchange="showFeedback('q1',3)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="4" onchange="showFeedback('q1',4)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="5" onchange="showFeedback('q1',5)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="6" onchange="showFeedback('q1',6)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="7" onchange="showFeedback('q1',7)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="8" onchange="showFeedback('q1',8)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="9" onchange="showFeedback('q1',9)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q1" value="10" onchange="showFeedback('q1',10)"><span class="dot"></span></label>
+        </div>
+
+        <div class="scale-numbers">
+            <span>1</span>
+            <span>10</span>
+        </div>
+
+        <div id="feedback-q1" class="feedback"></div>
+
+    </div>
+
+    <!-- PREGUNTA 2 -->
+    <div class="question">
+
+        <h3>2. ¿Cómo tratas el error en tu aula: como falla o como información?</h3>
+
+        <div class="scale-header">
+            <span class="left-label">Nunca</span>
+            <span class="right-label">Siempre</span>
+        </div>
+
+        <div class="likert-scale">
+
+            <label class="likert-option"><input type="radio" name="q2" value="1" onchange="showFeedback('q2',1)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="2" onchange="showFeedback('q2',2)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="3" onchange="showFeedback('q2',3)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="4" onchange="showFeedback('q2',4)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="5" onchange="showFeedback('q2',5)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="6" onchange="showFeedback('q2',6)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="7" onchange="showFeedback('q2',7)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="8" onchange="showFeedback('q2',8)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="9" onchange="showFeedback('q2',9)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q2" value="10" onchange="showFeedback('q2',10)"><span class="dot"></span></label>
+
+        </div>
+
+        <div class="scale-numbers">
+            <span>1</span>
+            <span>10</span>
+        </div>
+
+        <div id="feedback-q2" class="feedback"></div>
+
+    </div>
+
+    <!-- PREGUNTA 3 -->
+    <div class="question">
+
+        <h3>3. ¿Cuánta atención prestas a tu propio estado emocional antes de entrar al aula?</h3>
+
+        <div class="scale-header">
+            <span class="left-label">Nunca</span>
+            <span class="right-label">Siempre</span>
+        </div>
+
+        <div class="likert-scale">
+
+            <label class="likert-option"><input type="radio" name="q3" value="1" onchange="showFeedback('q3',1)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="2" onchange="showFeedback('q3',2)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="3" onchange="showFeedback('q3',3)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="4" onchange="showFeedback('q3',4)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="5" onchange="showFeedback('q3',5)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="6" onchange="showFeedback('q3',6)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="7" onchange="showFeedback('q3',7)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="8" onchange="showFeedback('q3',8)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="9" onchange="showFeedback('q3',9)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q3" value="10" onchange="showFeedback('q3',10)"><span class="dot"></span></label>
+
+        </div>
+
+        <div class="scale-numbers">
+            <span>1</span>
+            <span>10</span>
+        </div>
+
+        <div id="feedback-q3" class="feedback"></div>
+
+    </div>
+
+    <!-- PREGUNTA 4 -->
+    <div class="question">
+
+        <h3>4. ¿Con qué frecuencia diseñas conscientemente el "tono emocional" de tu apertura de clase?</h3>
+
+        <div class="scale-header">
+            <span class="left-label">Nunca</span>
+            <span class="right-label">Siempre</span>
+        </div>
+
+        <div class="likert-scale">
+
+            <label class="likert-option"><input type="radio" name="q4" value="1" onchange="showFeedback('q4',1)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="2" onchange="showFeedback('q4',2)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="3" onchange="showFeedback('q4',3)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="4" onchange="showFeedback('q4',4)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="5" onchange="showFeedback('q4',5)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="6" onchange="showFeedback('q4',6)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="7" onchange="showFeedback('q4',7)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="8" onchange="showFeedback('q4',8)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="9" onchange="showFeedback('q4',9)"><span class="dot"></span></label>
+            <label class="likert-option"><input type="radio" name="q4" value="10" onchange="showFeedback('q4',10)"><span class="dot"></span></label>
+
+        </div>
+
+        <div class="scale-numbers">
+            <span>1</span>
+            <span>10</span>
+        </div>
+
+        <div id="feedback-q4" class="feedback"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showFeedback(questionId, value){
+
+    const feedbackBox = document.getElementById(`feedback-${questionId}`);
+
+    feedbackBox.style.display = "block";
+
+    if(value >=1 && value <=5){
+
+        feedbackBox.className = "feedback low";
+
+        feedbackBox.innerHTML =
+        "Tu respuesta sugiere que aún existen oportunidades para fortalecer la seguridad psicológica y el clima emocional del aula. Recuerda que el aprendizaje ocurre mejor cuando los estudiantes sienten confianza, regulación emocional y posibilidad de equivocarse sin temor.";
+
+    }
+
+    else if(value >=6 && value <=8){
+
+        feedbackBox.className = "feedback mid";
+
+        feedbackBox.innerHTML =
+        "Tu práctica muestra avances importantes en la construcción de un ambiente afectivo-cognitivo positivo. Sigue fortaleciendo estrategias de escucha, validación emocional y acompañamiento para consolidar experiencias de aprendizaje más seguras y significativas.";
+
+    }
+
+    else{
+
+        feedbackBox.className = "feedback high";
+
+        feedbackBox.innerHTML =
+        "Tu respuesta refleja una alta sensibilidad hacia el impacto emocional del aprendizaje. Estás promoviendo condiciones que favorecen la participación, la autorregulación y la confianza. Continúa diseñando experiencias donde el bienestar emocional haga posible aprender mejor.";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
